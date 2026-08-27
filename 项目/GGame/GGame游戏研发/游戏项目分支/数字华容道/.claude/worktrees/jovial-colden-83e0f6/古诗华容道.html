@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>古诗华容道</title>
+<style>
+  :root{
+    --bg1:#1b2440;
+    --bg2:#0e1424;
+    --board:#cbb89a;
+    --board-edge:#a8946f;
+    --tile1:#f7e9c8;
+    --tile2:#efd8a6;
+    --tile-text:#5a4326;
+    --accent:#ffcd6b;
+    --accent2:#ff9d4d;
+    --good:#7bd88f;
+    --panel:rgba(255,255,255,.08);
+    --panel-line:rgba(255,255,255,.14);
+    --text:#f4eee2;
+    --muted:#a9b0c5;
+    --serif:"Songti SC","STSong","SimSun","Source Han Serif SC","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 700px at 18% -10%, #2c3a66 0%, transparent 55%),
+      radial-gradient(1000px 800px at 110% 120%, #3a2a55 0%, transparent 50%),
+      linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100%;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 16px;
+    overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:520px;}
+
+  header{text-align:center;margin-bottom:14px;}
+  h1{
+    margin:0;
+    font-size:30px;letter-spacing:6px;font-weight:800;font-family:var(--serif);
+    background:linear-gradient(90deg,var(--accent),#ffe6a8,var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 14px rgba(255,180,80,.18);
+  }
+  .subtitle{margin-top:6px;font-size:13px;color:var(--muted);letter-spacing:1px;}
+
+  /* poem picker */
+  .poems{
+    display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:6px -2px 2px;
+    scrollbar-width:none;
+  }
+  .poems::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;font-family:var(--serif);font-size:14px;letter-spacing:1px;
+    padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    background:var(--panel);border:1px solid var(--panel-line);color:var(--text);
+    transition:transform .08s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .chip:active{transform:translateY(1px);}
+  .chip.active{
+    color:#3a2a10;border-color:transparent;font-weight:700;
+    background:linear-gradient(160deg,var(--accent),var(--accent2));
+    box-shadow:0 5px 14px rgba(255,150,60,.3);
+  }
+  .chip .tag{font-size:11px;opacity:.7;margin-left:5px;}
+
+  /* goal + reference */
+  .goal{
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:8px 0 4px;font-size:14px;color:var(--muted);
+  }
+  .goal b{font-family:var(--serif);font-size:16px;color:var(--accent);letter-spacing:1px;}
+  .goal .author{color:var(--muted);}
+  .ref-toggle{
+    font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;cursor:pointer;
+    background:var(--panel);border:1px solid var(--panel-line);color:var(--text);flex:0 0 auto;
+  }
+  .poem-ref{
+    overflow:hidden;max-height:0;opacity:0;transition:max-height .3s ease, opacity .3s ease, margin .3s ease;
+    text-align:center;font-family:var(--serif);font-size:18px;line-height:2;letter-spacing:3px;
+    color:#f0e4c6;margin:0;
+  }
+  .poem-ref.open{max-height:200px;opacity:1;margin:6px 0 2px;}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px;}
+  .stat{
+    background:var(--panel);border:1px solid var(--panel-line);
+    border-radius:14px;padding:10px 8px;text-align:center;backdrop-filter:blur(6px);
+  }
+  .stat .label{font-size:11px;color:var(--muted);letter-spacing:1px;}
+  .stat .value{font-size:22px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;}
+
+  .board-wrap{position:relative;}
+  #board{
+    --pad:12px;
+    position:relative;width:100%;aspect-ratio:5/4;
+    background:linear-gradient(145deg,var(--board),var(--board-edge));
+    border-radius:18px;padding:var(--pad);
+    box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 8px rgba(0,0,0,.22);
+    touch-action:none;
+  }
+  .slot{
+    position:absolute;border-radius:12px;
+    background:linear-gradient(145deg, rgba(0,0,0,.14), rgba(0,0,0,.05));
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.28);
+  }
+  .ghost{
+    position:absolute;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);color:rgba(90,67,38,.20);pointer-events:none;z-index:1;
+    transition:left .16s, top .16s, color .3s ease, text-shadow .3s ease;
+  }
+  .ghost.lit{color:rgba(90,67,38,.5);text-shadow:0 1px 0 rgba(255,255,255,.4);}
+  .tile{
+    position:absolute;display:flex;align-items:center;justify-content:center;
+    border-radius:12px;font-weight:700;color:var(--tile-text);font-family:var(--serif);
+    background:linear-gradient(150deg,var(--tile1),var(--tile2));
+    box-shadow:0 4px 0 rgba(150,120,70,.55), 0 8px 14px rgba(0,0,0,.30),
+      inset 0 2px 2px rgba(255,255,255,.8), inset 0 -3px 4px rgba(160,120,60,.35);
+    cursor:default;user-select:none;z-index:2;
+    transition:left .16s cubic-bezier(.34,1.3,.5,1), top .16s cubic-bezier(.34,1.3,.5,1), transform .08s ease, box-shadow .14s ease, background .14s ease, color .14s ease;
+    will-change:left,top;
+  }
+  .tile.movable{cursor:pointer;}
+  .tile.movable:active{transform:scale(.95);}
+  .tile.correct{
+    background:linear-gradient(150deg,#dff3d6,#bfe7b2);color:#33692f;
+    box-shadow:0 4px 0 rgba(90,150,80,.55), 0 8px 14px rgba(0,0,0,.28),
+      inset 0 2px 2px rgba(255,255,255,.85), inset 0 -3px 4px rgba(90,150,70,.30);
+  }
+  .tile .zi{pointer-events:none;}
+
+  .board-overlay{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:rgba(10,14,26,.78);border-radius:18px;backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:30;text-align:center;padding:18px;
+  }
+  .board-overlay.show{opacity:1;pointer-events:auto;}
+  .board-overlay .big{font-size:30px;font-weight:900;color:var(--accent);letter-spacing:3px;font-family:var(--serif);}
+  .board-overlay .poemfull{
+    margin-top:14px;font-family:var(--serif);font-size:19px;line-height:2;letter-spacing:3px;color:#f6ecd2;
+  }
+  .board-overlay .sub{margin-top:12px;color:var(--text);font-size:15px;line-height:1.7;}
+  .board-overlay .sub b{color:var(--good);}
+
+  .controls{display:flex;gap:12px;margin-top:18px;}
+  button{
+    flex:1;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;
+    padding:13px 10px;border-radius:14px;border:none;cursor:pointer;color:#3a2a10;
+    background:linear-gradient(160deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 16px rgba(255,150,60,.35), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .08s ease, box-shadow .12s ease, opacity .2s;
+  }
+  button.ghost-btn{color:var(--text);background:var(--panel);border:1px solid var(--panel-line);box-shadow:none;}
+  button:active{transform:translateY(2px);}
+  button:disabled{opacity:.4;cursor:default;transform:none;}
+
+  .hint{margin-top:14px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .hint kbd{
+    background:var(--panel);border:1px solid var(--panel-line);border-radius:5px;
+    padding:1px 6px;font-size:11px;color:var(--text);font-family:inherit;
+  }
+
+  .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:50;border-radius:2px;pointer-events:none;}
+
+  @media (max-width:380px){
+    h1{font-size:25px;letter-spacing:4px;}
+    .stat .value{font-size:19px;}
+    button{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>古诗华容道</h1>
+      <div class="subtitle">滑动文字块，把诗句按顺序拼好</div>
+    </header>
+
+    <div class="poems" id="poems"></div>
+
+    <div class="goal">
+      <span>目标：<b id="goal-title">—</b><span class="author" id="goal-author"></span></span>
+      <button class="ref-toggle" id="refToggle">查看全诗 ▾</button>
+    </div>
+    <div class="poem-ref" id="poemRef"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">步数</div><div class="value" id="moves">0</div></div>
+      <div class="stat"><div class="label">用时</div><div class="value" id="time">00:00</div></div>
+      <div class="stat"><div class="label">最佳步数</div><div class="value" id="best">—</div></div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" aria-label="古诗华容道盘面"></div>
+      <div class="board-overlay" id="overlay">
+        <div class="big">🎉 拼好啦！</div>
+        <div class="poemfull" id="overlay-poem"></div>
+        <div class="sub" id="overlay-sub"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="shuffle">打乱重开</button>
+      <button id="undo" class="ghost-btn" disabled>撤销一步</button>
+    </div>
+
+    <div class="hint">
+      点击与空格同行/同列的字块，整排一起滑动 · 也可用 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 键<br>
+      或在字块上朝空格方向滑动手指 · 角落淡淡的字是空格归位处
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- poem library ---------- */
+  // 每行字数 = cols，行数 = rows，全诗共 rows*cols 字。
+  // 最后一字落在右下角（空格处），用淡字提示；拼好后即为完整的一首诗。
+  const POEMS = [
+    {id:'jingyesi',   title:'静夜思',   author:'李白',   rows:4, cols:5,
+      lines:['床前明月光','疑是地上霜','举头望明月','低头思故乡']},
+    {id:'denggqueque',title:'登鹳雀楼', author:'王之涣', rows:4, cols:5,
+      lines:['白日依山尽','黄河入海流','欲穷千里目','更上一层楼']},
+    {id:'chunxiao',   title:'春晓',     author:'孟浩然', rows:4, cols:5,
+      lines:['春眠不觉晓','处处闻啼鸟','夜来风雨声','花落知多少']},
+    {id:'minnong',    title:'悯农',     author:'李绅',   rows:4, cols:5,
+      lines:['锄禾日当午','汗滴禾下土','谁知盘中餐','粒粒皆辛苦']},
+    {id:'xiangsi',    title:'相思',     author:'王维',   rows:4, cols:5,
+      lines:['红豆生南国','春来发几枝','愿君多采撷','此物最相思']},
+    {id:'baidicheng', title:'早发白帝城',author:'李白',  rows:4, cols:7, challenge:true,
+      lines:['朝辞白帝彩云间','千里江陵一日还','两岸猿声啼不住','轻舟已过万重山']},
+  ];
+
+  /* ---------- elements ---------- */
+  const board      = document.getElementById('board');
+  const poemsEl    = document.getElementById('poems');
+  const goalTitle  = document.getElementById('goal-title');
+  const goalAuthor = document.getElementById('goal-author');
+  const refToggle  = document.getElementById('refToggle');
+  const poemRef    = document.getElementById('poemRef');
+  const movesEl    = document.getElementById('moves');
+  const timeEl     = document.getElementById('time');
+  const bestEl     = document.getElementById('best');
+  const overlay    = document.getElementById('overlay');
+  const overlayPoem= document.getElementById('overlay-poem');
+  const overlaySub = document.getElementById('overlay-sub');
+  const shuffleBtn = document.getElementById('shuffle');
+  const undoBtn    = document.getElementById('undo');
+
+  const EMPTY = 0;
+
+  /* ---------- current-poem state ---------- */
+  let poem, ROWS, COLS, SIZE, CHARS, GHOST, BEST_KEY;
+  let state = [];          // state[cellIndex] = tile number (0 = empty), row-major
+  let tiles = {};          // number -> element
+  let ghostEl = null;      // faint char shown at the empty's home (bottom-right)
+  let moves = 0;
+  let startTime = null, timerId = null;
+  let won = false;
+  let history = [];        // each entry: array of cells emptied (one gesture = one undo)
+
+  /* ---------- geometry ---------- */
+  function metrics(){
+    const rect = board.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(board).getPropertyValue('--pad')) || 12;
+    const gap = Math.max(6, Math.min(rect.width, rect.height)*0.018);
+    const availW = rect.width  - pad*2 - gap*(COLS-1);
+    const availH = rect.height - pad*2 - gap*(ROWS-1);
+    const cell = Math.min(availW/COLS, availH/ROWS);
+    const gridW = cell*COLS + gap*(COLS-1);
+    const gridH = cell*ROWS + gap*(ROWS-1);
+    const offX = (rect.width  - gridW)/2;
+    const offY = (rect.height - gridH)/2;
+    return {pad, gap, cell, offX, offY};
+  }
+  function cellPos(idx){
+    const {gap,cell,offX,offY} = metrics();
+    const r = Math.floor(idx/COLS), c = idx%COLS;
+    return {x: offX + c*(cell+gap), y: offY + r*(cell+gap), cell};
+  }
+  const rc = i => [Math.floor(i/COLS), i%COLS];
+  const emptyIndex = () => state.indexOf(EMPTY);
+  function inLineWithEmpty(idx){
+    const e=emptyIndex(); if(idx===e) return false;
+    const [r1,c1]=rc(idx), [r2,c2]=rc(e);
+    return r1===r2 || c1===c2;
+  }
+
+  /* ---------- build / layout ---------- */
+  function buildBoard(){
+    board.innerHTML=''; tiles={};
+    for(let i=0;i<SIZE;i++){ const s=document.createElement('div'); s.className='slot'; board.appendChild(s); }
+
+    ghostEl=document.createElement('div'); ghostEl.className='ghost';
+    ghostEl.textContent=GHOST; board.appendChild(ghostEl);
+
+    for(let n=1;n<SIZE;n++){
+      const t=document.createElement('div'); t.className='tile'; t.dataset.num=n;
+      const span=document.createElement('span'); span.className='zi'; span.textContent=CHARS[n-1]; t.appendChild(span);
+      t.addEventListener('click',()=>onTileClick(n));
+      attachSwipe(t,n);
+      board.appendChild(t); tiles[n]=t;
+    }
+    layout();
+  }
+  function layout(){
+    const {cell} = metrics();
+    const slots = board.querySelectorAll('.slot');
+    slots.forEach((s,i)=>{
+      const p=cellPos(i);
+      s.style.width=cell+'px'; s.style.height=cell+'px'; s.style.left=p.x+'px'; s.style.top=p.y+'px';
+    });
+    const font=Math.round(cell*0.52);
+    // ghost sits at the empty's home cell (last cell)
+    if(ghostEl){
+      const gp=cellPos(SIZE-1);
+      ghostEl.style.width=cell+'px'; ghostEl.style.height=cell+'px';
+      ghostEl.style.left=gp.x+'px'; ghostEl.style.top=gp.y+'px'; ghostEl.style.fontSize=font+'px';
+    }
+    for(let i=0;i<SIZE;i++){
+      const n=state[i]; if(n===EMPTY || !tiles[n]) continue;
+      const t=tiles[n], p=cellPos(i);
+      t.style.width=cell+'px'; t.style.height=cell+'px';
+      t.style.left=p.x+'px'; t.style.top=p.y+'px'; t.style.fontSize=font+'px';
+    }
+    refreshStatus();
+  }
+
+  function refreshStatus(){
+    for(let i=0;i<SIZE;i++){
+      const n=state[i]; if(n===EMPTY || !tiles[n]) continue;
+      const t=tiles[n];
+      t.classList.toggle('correct', CHARS[n-1]===CHARS[i]);  // 按字判定，相同字可互换
+      t.classList.toggle('movable', !won && inLineWithEmpty(i));
+    }
+    if(ghostEl) ghostEl.classList.toggle('lit', won);
+  }
+
+  /* ---------- moves ---------- */
+  function slideOne(cell){
+    const e = emptyIndex();
+    [state[cell], state[e]] = [state[e], state[cell]];
+    const n = state[e];
+    const p = cellPos(e);
+    tiles[n].style.left = p.x+'px';
+    tiles[n].style.top  = p.y+'px';
+    return e;
+  }
+
+  // Slide the whole run between cell `idx` and the blank (same row or column).
+  function lineMove(idx, record){
+    if(won) return false;
+    const e0 = emptyIndex();
+    const [er,ec] = rc(e0), [ir,ic] = rc(idx);
+    if(idx===e0) return false;
+    if(er!==ir && ec!==ic) return false;
+    const step = (er===ir) ? (ic>ec ? 1 : -1) : (ir>er ? COLS : -COLS);
+    const dist = (er===ir) ? Math.abs(ic-ec) : Math.abs(ir-er);
+    const group = [];
+    for(let k=0;k<dist;k++){
+      group.push(slideOne(emptyIndex() + step));
+    }
+    if(record){
+      moves += dist; movesEl.textContent = moves;
+      history.push(group);
+      undoBtn.disabled = false;
+      if(!startTime) startTimer();
+    }
+    refreshStatus();
+    if(record) checkWin();
+    return true;
+  }
+
+  function onTileClick(n){
+    if(won) return;
+    lineMove(state.indexOf(n), true);
+  }
+
+  function keyMove(dir){
+    if(won) return;
+    const [er,ec]=rc(emptyIndex());
+    let tr=er, tc=ec;
+    if(dir==='up')    tr=er+1;
+    if(dir==='down')  tr=er-1;
+    if(dir==='left')  tc=ec+1;
+    if(dir==='right') tc=ec-1;
+    if(tr<0||tr>=ROWS||tc<0||tc>=COLS) return;
+    lineMove(tr*COLS+tc, true);
+  }
+
+  function undo(){
+    if(won || history.length===0) return;
+    const group = history.pop();
+    for(let k=group.length-1;k>=0;k--) slideOne(group[k]);
+    moves = Math.max(0, moves-group.length); movesEl.textContent = moves;
+    undoBtn.disabled = history.length===0;
+    if(history.length===0){ stopTimer(); startTime=null; timeEl.textContent='00:00'; }
+    refreshStatus();
+  }
+
+  /* ---------- swipe on a tile ---------- */
+  function attachSwipe(el,n){
+    let sx=0, sy=0, active=false, swiped=false;
+    el.addEventListener('touchstart',e=>{
+      if(won) return; active=true; swiped=false;
+      sx=e.touches[0].clientX; sy=e.touches[0].clientY;
+    },{passive:true});
+    el.addEventListener('touchend',e=>{
+      if(!active) return; active=false;
+      const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+      if(Math.abs(dx)<14 && Math.abs(dy)<14) return;
+      const idx=state.indexOf(n);
+      const [tr,tc]=rc(idx), [er,ec]=rc(emptyIndex());
+      let did=false;
+      if(Math.abs(dx)>Math.abs(dy)){
+        if(tr===er){
+          if(dx>0 && ec>tc) did=lineMove(idx,true);
+          if(dx<0 && ec<tc) did=lineMove(idx,true);
+        }
+      }else{
+        if(tc===ec){
+          if(dy>0 && er>tr) did=lineMove(idx,true);
+          if(dy<0 && er<tr) did=lineMove(idx,true);
+        }
+      }
+      if(did){ swiped=true; setTimeout(()=>swiped=false,350); }
+    },{passive:true});
+    el.addEventListener('click',e=>{ if(swiped){ e.stopImmediatePropagation(); swiped=false; } }, true);
+  }
+
+  /* ---------- shuffle: random walk from solved (always solvable) ---------- */
+  function isSolved(){
+    if(state[SIZE-1]!==EMPTY) return false;
+    for(let i=0;i<SIZE-1;i++){ const n=state[i]; if(n===EMPTY || CHARS[n-1]!==CHARS[i]) return false; }
+    return true;
+  }
+  function shuffle(){
+    state = [...Array(SIZE).keys()].slice(1).concat(0); // solved: 1..SIZE-1,0
+    let e = SIZE-1, prev = -1;
+    const steps = Math.max(200, SIZE*14);
+    for(let k=0;k<steps;k++){
+      const [er,ec]=rc(e);
+      const nb=[];
+      if(er>0)      nb.push(e-COLS);
+      if(er<ROWS-1) nb.push(e+COLS);
+      if(ec>0)      nb.push(e-1);
+      if(ec<COLS-1) nb.push(e+1);
+      const choices = nb.filter(x=>x!==prev);
+      const pool = choices.length?choices:nb;
+      const pick = pool[Math.floor(Math.random()*pool.length)];
+      [state[e],state[pick]]=[state[pick],state[e]];
+      prev=e; e=pick;
+    }
+    if(isSolved()){ shuffle(); return; }
+    resetGame();
+    layout();
+  }
+
+  /* ---------- timer ---------- */
+  function startTimer(){ startTime=Date.now(); timerId=setInterval(updateTimer,250); }
+  function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+  function updateTimer(){
+    const s=Math.floor((Date.now()-startTime)/1000);
+    timeEl.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  }
+
+  /* ---------- win ---------- */
+  function checkWin(){
+    if(!isSolved()) return;
+    won=true; stopTimer();
+    undoBtn.disabled=true;
+    refreshStatus();
+    const best=getBest();
+    overlayPoem.innerHTML = poemHTML();
+    let msg=`步数 <b>${moves}</b> · 用时 <b>${timeEl.textContent}</b>`;
+    if(best===null || moves<best){ setBest(moves); msg+='<br>🏆 新纪录！'; }
+    overlaySub.innerHTML=msg;
+    overlay.classList.add('show');
+    celebrate();
+  }
+
+  /* ---------- poem display helpers ---------- */
+  function punct(i){ return i%2===0 ? '，' : '。'; }
+  function poemHTML(){ return poem.lines.map((l,i)=>l+punct(i)).join('<br>'); }
+  function updateGoal(){
+    goalTitle.textContent = '《'+poem.title+'》';
+    goalAuthor.textContent = '· '+poem.author;
+    poemRef.innerHTML = poemHTML();
+  }
+
+  /* ---------- best score (per poem) ---------- */
+  function getBest(){ try{ const v=localStorage.getItem(BEST_KEY); return v===null?null:parseInt(v,10);}catch(e){return null;} }
+  function setBest(v){ try{ localStorage.setItem(BEST_KEY,v);}catch(e){} bestEl.textContent=v; }
+  function loadBest(){ const b=getBest(); bestEl.textContent = b===null?'—':b; }
+
+  function resetGame(){
+    moves=0; movesEl.textContent='0';
+    history=[]; undoBtn.disabled=true;
+    stopTimer(); startTime=null; timeEl.textContent='00:00';
+    won=false; overlay.classList.remove('show');
+  }
+
+  /* ---------- load a poem ---------- */
+  function loadPoem(p){
+    poem = p;
+    ROWS = p.rows; COLS = p.cols; SIZE = ROWS*COLS;
+    CHARS = p.lines.join('').split('');
+    GHOST = CHARS[SIZE-1];
+    BEST_KEY = 'gushi_huarongdao_best_'+p.id;
+    board.style.aspectRatio = COLS+'/'+ROWS;
+    updateGoal();
+    Array.from(poemsEl.children).forEach(c=>c.classList.toggle('active', c.dataset.id===p.id));
+    buildBoard();
+    loadBest();
+    shuffle();
+  }
+
+  /* ---------- poem chips ---------- */
+  function buildChips(){
+    POEMS.forEach(p=>{
+      const c=document.createElement('button');
+      c.className='chip'; c.dataset.id=p.id;
+      c.innerHTML = p.title + (p.challenge ? '<span class="tag">挑战</span>' : '');
+      c.addEventListener('click',()=>loadPoem(p));
+      poemsEl.appendChild(c);
+    });
+  }
+
+  /* ---------- confetti ---------- */
+  function celebrate(){
+    const colors=['#ffcd6b','#ff9d4d','#7bd88f','#6bd0ff','#ff7eb6','#c79bff'];
+    for(let i=0;i<70;i++){
+      const c=document.createElement('div'); c.className='confetti';
+      c.style.left=Math.random()*100+'vw'; c.style.background=colors[i%colors.length];
+      c.style.transform=`rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(c);
+      const dur=1600+Math.random()*1400;
+      c.animate([
+        {transform:'translateY(0) rotate(0deg)',opacity:1},
+        {transform:`translateY(105vh) rotate(${360+Math.random()*540}deg)`,opacity:1}
+      ],{duration:dur,easing:'cubic-bezier(.3,.6,.5,1)'});
+      setTimeout(()=>c.remove(),dur);
+    }
+  }
+
+  /* ---------- events ---------- */
+  shuffleBtn.addEventListener('click', shuffle);
+  undoBtn.addEventListener('click', undo);
+  refToggle.addEventListener('click',()=>{
+    const open = poemRef.classList.toggle('open');
+    refToggle.textContent = open ? '收起 ▴' : '查看全诗 ▾';
+  });
+  window.addEventListener('keydown',e=>{
+    const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+    if(map[e.key]){ e.preventDefault(); keyMove(map[e.key]); }
+    else if((e.key==='z'||e.key==='Z') && (e.metaKey||e.ctrlKey)){ e.preventDefault(); undo(); }
+  });
+  let rT; window.addEventListener('resize',()=>{clearTimeout(rT); rT=setTimeout(layout,80);});
+
+  /* ---------- init ---------- */
+  buildChips();
+  loadPoem(POEMS[0]);
+})();
+</script>
+</body>
+</html>

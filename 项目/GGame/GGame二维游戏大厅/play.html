@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="screen-orientation" content="portrait">
+  <meta name="x5-orientation" content="portrait">
+  <meta name="theme-color" content="#020712">
+  <title>G-Game</title>
+  <link rel="stylesheet" href="./player.css">
+</head>
+<body>
+  <main class="phone-stage" aria-label="手机游戏画面">
+    <iframe
+      id="game-frame"
+      title="G-Game 游戏"
+      allow="autoplay; fullscreen"
+      referrerpolicy="same-origin"
+    ></iframe>
+    <div id="player-error" class="player-error" hidden>项目无法打开，请返回项目选择页重试。</div>
+  </main>
+  <script src="./player.js"></script>
+</body>
+</html>

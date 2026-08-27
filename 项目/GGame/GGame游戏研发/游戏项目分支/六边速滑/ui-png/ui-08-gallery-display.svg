@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0" stop-color="#2d1608"/>
+      <stop offset=".46" stop-color="#d08b42"/>
+      <stop offset="1" stop-color="#8a5228"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d08b42"/>
+      <stop offset="1" stop-color="#8a5228"/>
+    </linearGradient>
+    <linearGradient id="woodTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0cb"/>
+      <stop offset=".48" stop-color="#d99a55"/>
+      <stop offset="1" stop-color="#8e4c21"/>
+    </linearGradient>
+    <linearGradient id="goldTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6c7"/>
+      <stop offset=".5" stop-color="#f3ca73"/>
+      <stop offset="1" stop-color="#b66d1f"/>
+    </linearGradient>
+    <pattern id="grain" width="42" height="720" patternUnits="userSpaceOnUse">
+      <rect width="42" height="720" fill="transparent"/>
+      <path d="M5 0 C16 150, 3 280, 15 430 S9 620, 18 720" stroke="#ffe4a8" stroke-opacity=".09" fill="none" stroke-width="2"/>
+      <path d="M28 0 C36 130, 22 260, 34 420 S27 620, 36 720" stroke="#120704" stroke-opacity=".16" fill="none" stroke-width="3"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#120704" flood-opacity=".38"/>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans GB", "PingFang SC", "Arial Unicode MS", sans-serif; }
+    .grain-bg { fill: url(#bg); }
+    .wood-grain { fill: url(#grain); opacity: .9; }
+    .top, .console, .start-card { fill: url(#panel); stroke: #e6b66a; stroke-opacity: .58; stroke-width: 2; filter: url(#softShadow); }
+    .screen-label { fill: #d9b982; font-size: 14px; font-weight: 800; }
+    .title { fill: #ffe3a9; font-size: 42px; font-weight: 900; text-shadow: 0 2px 0 #311307; }
+    .sub { fill: #d7b681; font-size: 14px; font-weight: 700; }
+    .board-base { fill: url(#panel); stroke: #2b1006; stroke-width: 10; filter: url(#softShadow); }
+    .board-grain { fill: transparent; stroke: #ffe7ad; stroke-opacity: .12; stroke-width: 2; }
+    .outer { fill: #5f2c13; stroke: #291006; stroke-width: 3; }
+    .slot { fill: rgba(42,18,7,.22); stroke: #e8b76b; stroke-width: 2; }
+    .empty-slot { fill: rgba(25,10,4,.34); stroke-dasharray: 6 5; }
+    .tile { stroke-width: 2.7; filter: drop-shadow(0 5px 0 rgba(80,34,10,.34)) drop-shadow(0 10px 10px rgba(20,7,2,.35)); }
+    .tile-num { font-size: 29px; font-weight: 900; text-anchor: middle; stroke: #fff1ce; stroke-width: 4; paint-order: stroke; }
+    .metric-box, .button, .target-box { fill: rgba(32,12,4,.34); stroke: #dfab56; stroke-opacity: .46; stroke-width: 1.4; }
+    .metric-label { fill: #d2ad75; font-size: 12px; font-weight: 700; }
+    .metric-value { fill: #fff0c9; font-size: 24px; font-weight: 900; }
+    .button-text { fill: #ffe9bf; font-size: 16px; font-weight: 900; }
+    .button.primary { fill: #d7963a; stroke: #ffe0a0; }
+    .dark { fill: #2a1105; }
+    .target-label { fill: #ffe3a9; font-size: 15px; font-weight: 900; }
+    .target-outer { fill: #53250f; stroke: #ddb06b; stroke-width: 1.5; }
+    .target-slot { fill: transparent; stroke: #ddb06b; stroke-width: .8; }
+    .target-num { fill: #d84031; font-size: 8px; font-weight: 800; text-anchor: middle; }
+    .small-title { fill: #d8b478; font-size: 13px; font-weight: 900; }
+    .game-logo-box, .start-button { fill: url(#goldTile); stroke: #ffe1a1; stroke-width: 2; filter: drop-shadow(0 7px 0 rgba(38,14,4,.36)); }
+    .game-logo-text { fill: #2a1105; font-size: 38px; font-weight: 1000; }
+    .start-title { fill: #ffe3a9; font-size: 58px; font-weight: 900; }
+    .start-sub { fill: #d9b982; font-size: 17px; font-weight: 800; }
+    .start-hex { fill: #7d401c; stroke: #f0bf66; stroke-width: 3; }
+    .start-line { stroke: #f0bf66; stroke-width: 3; opacity: .9; }
+  </style>
+  <rect width="1280" height="720" class="grain-bg"/>
+  <rect width="1280" height="720" class="wood-grain"/>
+  <rect x="150" y="18" width="980" height="70" rx="8" class="top"/>
+  <text x="190" y="48" class="screen-label">G-GAME · 游戏中界面</text>
+  <text x="640" y="64" class="title" text-anchor="middle">六边速滑</text>
+  <text x="1090" y="56" class="sub" text-anchor="end">展柜版本</text>
+  <rect x="310" y="106" width="660" height="420" rx="8" class="board-base"/>
+  <path d="M340 130 C410 190, 330 265, 422 344 S485 486, 560 508" class="board-grain" fill="none"/>
+  <path d="M732 118 C678 210, 780 280, 708 380 S748 470, 850 510" class="board-grain" fill="none"/>
+  <g class="board">
+<polygon class="outer" points="878.0,318.0 759.0,524.1 521.0,524.1 402.0,318.0 521.0,111.9 759.0,111.9"/>
+<polygon class="slot" points="484.2,247.0 566.2,247.0 525.2,176.0"/>
+<polygon class="slot" points="525.2,176.0 607.2,176.0 566.2,247.0"/>
+<polygon class="slot" points="566.2,247.0 648.2,247.0 607.2,176.0"/>
+<polygon class="slot" points="607.2,176.0 689.2,176.0 648.2,247.0"/>
+<polygon class="slot" points="648.2,247.0 730.2,247.0 689.2,176.0"/>
+<polygon class="slot" points="443.2,318.0 525.2,318.0 484.2,247.0"/>
+<polygon class="slot" points="484.2,247.0 566.2,247.0 525.2,318.0"/>
+<polygon class="slot" points="525.2,318.0 607.2,318.0 566.2,247.0"/>
+<polygon class="slot" points="566.2,247.0 648.2,247.0 607.2,318.0"/>
+<polygon class="slot" points="607.2,318.0 689.2,318.0 648.2,247.0"/>
+<polygon class="slot" points="648.2,247.0 730.2,247.0 689.2,318.0"/>
+<polygon class="slot" points="689.2,318.0 771.2,318.0 730.2,247.0"/>
+<polygon class="slot" points="443.2,318.0 525.2,318.0 484.2,389.0"/>
+<polygon class="slot" points="484.2,389.0 566.2,389.0 525.2,318.0"/>
+<polygon class="slot" points="525.2,318.0 607.2,318.0 566.2,389.0"/>
+<polygon class="slot" points="566.2,389.0 648.2,389.0 607.2,318.0"/>
+<polygon class="slot" points="607.2,318.0 689.2,318.0 648.2,389.0"/>
+<polygon class="slot" points="648.2,389.0 730.2,389.0 689.2,318.0"/>
+<polygon class="slot" points="689.2,318.0 771.2,318.0 730.2,389.0"/>
+<polygon class="slot" points="484.2,389.0 566.2,389.0 525.2,460.0"/>
+<polygon class="slot" points="525.2,460.0 607.2,460.0 566.2,389.0"/>
+<polygon class="slot" points="566.2,389.0 648.2,389.0 607.2,460.0"/>
+<polygon class="slot empty-slot" points="607.2,460.0 689.2,460.0 648.2,389.0"/>
+<polygon class="slot empty-slot" points="648.2,389.0 730.2,389.0 689.2,460.0"/>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="489.1,244.1 561.3,244.1 525.2,181.7"/>
+<text class="tile-num" x="525.2" y="230.3" fill="#c72d24">14</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="530.1,178.8 602.3,178.8 566.2,241.3"/>
+<text class="tile-num" x="566.2" y="206.6" fill="#c72d24">17</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="571.1,244.1 643.3,244.1 607.2,181.7"/>
+<text class="tile-num" x="607.2" y="230.3" fill="#c72d24">10</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="612.1,178.8 684.3,178.8 648.2,241.3"/>
+<text class="tile-num" x="648.2" y="206.6" fill="#c72d24">13</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="653.1,244.1 725.3,244.1 689.2,181.7"/>
+<text class="tile-num" x="689.2" y="230.3" fill="#c72d24">3</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="448.1,315.2 520.3,315.2 484.2,252.7"/>
+<text class="tile-num" x="484.2" y="301.3" fill="#c72d24">18</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="489.1,249.8 561.3,249.8 525.2,312.3"/>
+<text class="tile-num" x="525.2" y="277.7" fill="#c72d24">4</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="530.1,315.2 602.3,315.2 566.2,252.7"/>
+<text class="tile-num" x="566.2" y="301.3" fill="#c72d24">5</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="571.1,249.8 643.3,249.8 607.2,312.3"/>
+<text class="tile-num" x="607.2" y="277.7" fill="#c72d24">15</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="612.1,315.2 684.3,315.2 648.2,252.7"/>
+<text class="tile-num" x="648.2" y="301.3" fill="#c72d24">21</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="653.1,249.8 725.3,249.8 689.2,312.3"/>
+<text class="tile-num" x="689.2" y="277.7" fill="#c72d24">9</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="694.1,315.2 766.3,315.2 730.2,252.7"/>
+<text class="tile-num" x="730.2" y="301.3" fill="#c72d24">16</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="448.1,320.8 520.3,320.8 484.2,383.3"/>
+<text class="tile-num" x="484.2" y="348.7" fill="#c72d24">22</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="489.1,386.2 561.3,386.2 525.2,323.7"/>
+<text class="tile-num" x="525.2" y="372.3" fill="#c72d24">8</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="530.1,320.8 602.3,320.8 566.2,383.3"/>
+<text class="tile-num" x="566.2" y="348.7" fill="#c72d24">20</text>
+<polygon class="tile" fill="url(#goldTile)" stroke="#ffe1a1" points="571.1,386.2 643.3,386.2 607.2,323.7"/>
+<text class="tile-num" x="607.2" y="372.3" fill="#6d2c08">1</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="612.1,320.8 684.3,320.8 648.2,383.3"/>
+<text class="tile-num" x="648.2" y="348.7" fill="#c72d24">11</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="653.1,386.2 725.3,386.2 689.2,323.7"/>
+<text class="tile-num" x="689.2" y="372.3" fill="#c72d24">6</text>
+<polygon class="tile" fill="url(#goldTile)" stroke="#ffe1a1" points="694.1,320.8 766.3,320.8 730.2,383.3"/>
+<text class="tile-num" x="730.2" y="348.7" fill="#6d2c08">19</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="489.1,391.9 561.3,391.9 525.2,454.3"/>
+<text class="tile-num" x="525.2" y="419.7" fill="#c72d24">2</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="530.1,457.2 602.3,457.2 566.2,394.7"/>
+<text class="tile-num" x="566.2" y="443.4" fill="#c72d24">12</text>
+<polygon class="tile" fill="url(#woodTile)" stroke="#5d2b12" points="571.1,391.9 643.3,391.9 607.2,454.3"/>
+<text class="tile-num" x="607.2" y="419.7" fill="#c72d24">7</text>
+</g>
+  <rect x="120" y="548" width="1040" height="132" rx="8" class="console"/>
+  <g>
+    <rect x="146" y="574" width="92" height="72" rx="7" class="metric-box"/><text x="164" y="598" class="metric-label">步数</text><text x="164" y="628" class="metric-value">0</text>
+    <rect x="248" y="574" width="92" height="72" rx="7" class="metric-box"/><text x="266" y="598" class="metric-label">用时</text><text x="266" y="628" class="metric-value">00:00</text>
+    <rect x="350" y="574" width="92" height="72" rx="7" class="metric-box"/><text x="368" y="598" class="metric-label">可滑</text><text x="368" y="628" class="metric-value">6</text>
+    <rect x="452" y="574" width="92" height="72" rx="7" class="metric-box"/><text x="470" y="598" class="metric-label">最佳</text><text x="470" y="628" class="metric-value">--</text>
+  </g>
+  <g>
+    <rect x="570" y="574" width="94" height="32" rx="7" class="button primary"/><text x="617" y="596" class="button-text dark" text-anchor="middle">新局</text>
+    <rect x="676" y="574" width="94" height="32" rx="7" class="button"/><text x="723" y="596" class="button-text" text-anchor="middle">撤销</text>
+    <rect x="782" y="574" width="94" height="32" rx="7" class="button"/><text x="829" y="596" class="button-text" text-anchor="middle">复位</text>
+    <rect x="570" y="616" width="94" height="32" rx="7" class="button"/><text x="617" y="638" class="button-text" text-anchor="middle">提示</text>
+    <rect x="676" y="616" width="94" height="32" rx="7" class="button"/><text x="723" y="638" class="button-text" text-anchor="middle">音乐</text>
+    <rect x="782" y="616" width="94" height="32" rx="7" class="button"/><text x="829" y="638" class="button-text" text-anchor="middle">目标</text>
+  </g>
+  <rect x="910" y="566" width="214" height="96" rx="8" class="target-box"/>
+  <text x="928" y="592" class="target-label">目标</text>
+  <g class="target-mini">
+<polygon class="target-outer" points="1132.0,560.0 1097.0,620.6 1027.0,620.6 992.0,560.0 1027.0,499.4 1097.0,499.4"/>
+<polygon class="target-slot" points="1016.4,539.2 1040.4,539.2 1028.4,518.4"/>
+<text class="target-num" x="1028.4" y="534.8">1</text>
+<polygon class="target-slot" points="1028.4,518.4 1052.4,518.4 1040.4,539.2"/>
+<text class="target-num" x="1040.4" y="527.9">2</text>
+<polygon class="target-slot" points="1040.4,539.2 1064.4,539.2 1052.4,518.4"/>
+<text class="target-num" x="1052.4" y="534.8">3</text>
+<polygon class="target-slot" points="1052.4,518.4 1076.4,518.4 1064.4,539.2"/>
+<text class="target-num" x="1064.4" y="527.9">4</text>
+<polygon class="target-slot" points="1064.4,539.2 1088.4,539.2 1076.4,518.4"/>
+<text class="target-num" x="1076.4" y="534.8">5</text>
+<polygon class="target-slot" points="1004.4,560.0 1028.4,560.0 1016.4,539.2"/>
+<text class="target-num" x="1016.4" y="555.6">6</text>
+<polygon class="target-slot" points="1016.4,539.2 1040.4,539.2 1028.4,560.0"/>
+<text class="target-num" x="1028.4" y="548.6">7</text>
+<polygon class="target-slot" points="1028.4,560.0 1052.4,560.0 1040.4,539.2"/>
+<text class="target-num" x="1040.4" y="555.6">8</text>
+<polygon class="target-slot" points="1040.4,539.2 1064.4,539.2 1052.4,560.0"/>
+<text class="target-num" x="1052.4" y="548.6">9</text>
+<polygon class="target-slot" points="1052.4,560.0 1076.4,560.0 1064.4,539.2"/>
+<text class="target-num" x="1064.4" y="555.6">10</text>
+<polygon class="target-slot" points="1064.4,539.2 1088.4,539.2 1076.4,560.0"/>
+<text class="target-num" x="1076.4" y="548.6">11</text>
+<polygon class="target-slot" points="1076.4,560.0 1100.4,560.0 1088.4,539.2"/>
+<text class="target-num" x="1088.4" y="555.6">12</text>
+<polygon class="target-slot" points="1004.4,560.0 1028.4,560.0 1016.4,580.8"/>
+<text class="target-num" x="1016.4" y="569.4">13</text>
+<polygon class="target-slot" points="1016.4,580.8 1040.4,580.8 1028.4,560.0"/>
+<text class="target-num" x="1028.4" y="576.4">14</text>
+<polygon class="target-slot" points="1028.4,560.0 1052.4,560.0 1040.4,580.8"/>
+<text class="target-num" x="1040.4" y="569.4">15</text>
+<polygon class="target-slot" points="1040.4,580.8 1064.4,580.8 1052.4,560.0"/>
+<text class="target-num" x="1052.4" y="576.4">16</text>
+<polygon class="target-slot" points="1052.4,560.0 1076.4,560.0 1064.4,580.8"/>
+<text class="target-num" x="1064.4" y="569.4">17</text>
+<polygon class="target-slot" points="1064.4,580.8 1088.4,580.8 1076.4,560.0"/>
+<text class="target-num" x="1076.4" y="576.4">18</text>
+<polygon class="target-slot" points="1076.4,560.0 1100.4,560.0 1088.4,580.8"/>
+<text class="target-num" x="1088.4" y="569.4">19</text>
+<polygon class="target-slot" points="1016.4,580.8 1040.4,580.8 1028.4,601.6"/>
+<text class="target-num" x="1028.4" y="590.2">20</text>
+<polygon class="target-slot" points="1028.4,601.6 1052.4,601.6 1040.4,580.8"/>
+<text class="target-num" x="1040.4" y="597.1">21</text>
+<polygon class="target-slot" points="1040.4,580.8 1064.4,580.8 1052.4,601.6"/>
+<text class="target-num" x="1052.4" y="590.2">22</text>
+<polygon class="target-slot" points="1052.4,601.6 1076.4,601.6 1064.4,580.8"/>
+<polygon class="target-slot" points="1064.4,580.8 1088.4,580.8 1076.4,601.6"/>
+</g>
+  
+</svg>

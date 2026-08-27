@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="screen-orientation" content="portrait">
+  <meta name="x5-orientation" content="portrait">
+  <meta name="theme-color" content="#07101f">
+  <title>G-Game 六维能力大厅</title>
+  <link rel="preload" as="image" href="./assets/ui/lobby-bg.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="start-screen" class="start-screen" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="start-card">
+      <div class="start-emblem" aria-hidden="true">
+        <span class="emblem-ring emblem-ring-one"></span>
+        <span class="emblem-ring emblem-ring-two"></span>
+        <img src="./assets/abilities/observe.png" alt="">
+      </div>
+      <p class="eyebrow">G-Game · Ability Matrix</p>
+      <h1 id="start-title">六维能力大厅</h1>
+      <p class="start-description">选择你的能力方向，进入对应项目，在每一次挑战中积累 XP 与六维成长。</p>
+      <div class="ability-dots" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button id="enter-lobby" class="primary-button" type="button"><span>进入大厅</span><b aria-hidden="true">→</b></button>
+    </div>
+  </div>
+
+  <main id="ability-screen" class="app-shell" hidden>
+    <header class="compact-dashboard" aria-label="玩家能力概览">
+      <div class="compact-stats">
+        <div id="progress-summary" hidden></div>
+        <div id="radar-score-list" class="radar-score-list" aria-label="六项能力分值"></div>
+      </div>
+      <div class="radar-cluster">
+        <div class="radar-chart-wrap">
+          <svg id="ability-radar" class="ability-radar" viewBox="0 0 280 260" role="img" aria-label="六维能力雷达图">
+          <defs>
+            <linearGradient id="radar-fill-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#69e9ff"></stop>
+              <stop offset="0.52" stop-color="#8f7dff"></stop>
+              <stop offset="1" stop-color="#ff7fca"></stop>
+            </linearGradient>
+            <filter id="radar-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+              <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <g class="radar-grid" aria-hidden="true">
+            <polygon points="140,103.5 162.95,116.75 162.95,143.25 140,156.5 117.05,143.25 117.05,116.75"></polygon>
+            <polygon points="140,77 185.9,103.5 185.9,156.5 140,183 94.1,156.5 94.1,103.5"></polygon>
+            <polygon points="140,50.5 208.85,90.25 208.85,169.75 140,209.5 71.15,169.75 71.15,90.25"></polygon>
+            <polygon class="radar-grid-outer" points="140,24 231.8,77 231.8,183 140,236 48.2,183 48.2,77"></polygon>
+            <line x1="140" y1="130" x2="140" y2="24"></line>
+            <line x1="140" y1="130" x2="231.8" y2="77"></line>
+            <line x1="140" y1="130" x2="231.8" y2="183"></line>
+            <line x1="140" y1="130" x2="140" y2="236"></line>
+            <line x1="140" y1="130" x2="48.2" y2="183"></line>
+            <line x1="140" y1="130" x2="48.2" y2="77"></line>
+          </g>
+          <polygon id="ability-radar-polygon" class="radar-data" points="140,130 140,130 140,130 140,130 140,130 140,130"></polygon>
+          </svg>
+        </div>
+        <div class="radar-total" aria-label="六维总分" aria-live="polite">
+          <span>总分</span>
+          <strong id="ability-total-score">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section id="project-section" aria-label="全部游戏项目">
+      <div id="project-list" class="project-lanes"></div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./backend-config.js"></script>
+  <script src="./app.bundle.js"></script>
+</body>
+</html>
