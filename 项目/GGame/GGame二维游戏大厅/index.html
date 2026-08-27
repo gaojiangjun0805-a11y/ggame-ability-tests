@@ -5,22 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="screen-orientation" content="portrait">
   <meta name="x5-orientation" content="portrait">
-  <meta name="theme-color" content="#07101f">
+  <meta name="theme-color" content="#03050a">
   <title>G-Game 六维能力大厅</title>
-  <link rel="preload" as="image" href="./assets/ui/lobby-bg.png">
+  <link rel="preload" as="image" href="./assets/ui/lobby-brain-arena-v1.jpg">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./arena-theme.css">
 </head>
 <body>
   <div id="start-screen" class="start-screen" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="arena-mark arena-mark-top" aria-hidden="true"></div>
+    <div class="arena-mark arena-mark-bottom" aria-hidden="true"></div>
     <div class="start-card">
+      <span class="panel-index" aria-hidden="true">G-01</span>
       <div class="start-emblem" aria-hidden="true">
         <span class="emblem-ring emblem-ring-one"></span>
         <span class="emblem-ring emblem-ring-two"></span>
         <img src="./assets/abilities/observe.png" alt="">
       </div>
-      <p class="eyebrow">G-Game · Ability Matrix</p>
+      <p class="eyebrow">G·GAME / COGNITIVE ARENA</p>
       <h1 id="start-title">六维能力大厅</h1>
-      <p class="start-description">选择你的能力方向，进入对应项目，在每一次挑战中积累 XP 与六维成长。</p>
+      <p class="start-description">聚焦 · 推演 · 破局</p>
       <div class="ability-dots" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
@@ -30,6 +34,7 @@
 
   <main id="ability-screen" class="app-shell" hidden>
     <header class="compact-dashboard" aria-label="玩家能力概览">
+      <span class="dashboard-kicker" aria-hidden="true">ABILITY MATRIX // LIVE</span>
       <div class="compact-stats">
         <div id="progress-summary" hidden></div>
         <div id="radar-score-list" class="radar-score-list" aria-label="六项能力分值"></div>
