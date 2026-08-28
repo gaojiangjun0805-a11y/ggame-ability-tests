@@ -461,6 +461,45 @@
   #hubReturnBtn:active{transform:scale(.96);border-color:rgba(46,230,214,.78);background:rgba(18,34,58,.82)}
   @media (max-width:640px){#hubReturnBtn{height:30px;min-width:66px;padding:0 9px;font-size:12px}}
 </style>
+<style id="singleScreenGameStyle">
+  @media (max-width:640px){
+    html,body,body.mode-play{width:100%;height:100%;overflow:hidden;}
+    body.mode-play .wrap{height:100dvh;min-height:0;overflow:hidden;}
+    body.mode-play .game-stage{
+      width:100%;height:100dvh;min-height:0;overflow:hidden;
+      display:flex;flex-direction:column;align-items:center;gap:7px;
+      padding:54px 10px 9px;
+    }
+    body.mode-play .game-title{order:0;flex:0 0 auto;margin:0;font-size:27px;line-height:1;letter-spacing:4px;}
+    body.mode-play .game-title .seal{left:calc(100% + 7px);width:20px;height:20px;font-size:11px;}
+    body.mode-play .back{left:10px;top:10px;height:36px;min-width:82px;padding:0 12px;font-size:15px;letter-spacing:1px;}
+    body.mode-play .sound-btn{right:10px;top:8px;width:38px;height:38px;}
+    body.mode-play .sound-btn::before{width:19px;height:18px;}
+    body.mode-play .sound-btn::after{width:10px;height:18px;}
+    body.mode-play .board-zone{order:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;}
+    body.mode-play .board-frame{width:min(100%,430px);padding:8px;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.42);}
+    body.mode-play .board-frame::before{inset:5px;border-radius:12px;}
+    body.mode-play #board{--pad:8px;border-radius:11px;}
+    body.mode-play .controls{width:100%;height:40px;gap:7px;margin:0;}
+    body.mode-play button.act{min-height:40px;padding:7px 6px;font-size:13px;border-radius:10px;}
+    body.mode-play .play-nav{display:none;}
+    body.mode-play .side-panel{display:contents;}
+    body.mode-play .side-panel::before,
+    body.mode-play .level-ring,
+    body.mode-play .side-panel .hint{display:none;}
+    body.mode-play #p-level{
+      position:fixed;z-index:5;right:55px;top:10px;min-width:0;
+      padding:7px 9px;border-radius:999px;font-size:13px;line-height:1;letter-spacing:1px;
+    }
+    body.mode-play .stats{
+      order:1;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    }
+    body.mode-play .stat{min-height:36px;padding:5px 4px;border-radius:9px;}
+    body.mode-play .stat .label{font-size:10px;letter-spacing:1px;}
+    body.mode-play .stat .value,
+    body.mode-play .stat.time-stat .value{margin-top:1px;font-size:16px;line-height:1;}
+  }
+</style>
 </head>
 <body>
 <div id="welcome-mask">

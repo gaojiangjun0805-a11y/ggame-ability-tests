@@ -562,6 +562,21 @@
     h1{font-size:48px;letter-spacing:-2px;}
   }
 </style>
+<style id="singleScreenGameStyle">
+  html,body{width:100%;height:100%;overflow:hidden;}
+  .hint,.wrap::after,header::before,header::after{display:none!important;}
+  @media (max-width:640px){
+    body{padding:10px 12px;}
+    .wrap{width:100%;max-width:390px;min-height:0;height:100%;}
+    header{min-height:auto;margin:38px 0 8px;}
+    h1{font-size:42px;line-height:1;}
+    .subtitle{display:none;}
+    .stats{margin:8px 0;gap:7px;}
+    .stat{padding:7px 5px;}
+    .controls{margin-top:10px;gap:8px;}
+    button{min-height:43px;}
+  }
+</style>
 </head>
 <body>
   <div id="welcome-mask">

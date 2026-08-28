@@ -1347,6 +1347,32 @@
   #hubReturnBtn:active{transform:scale(.96);border-color:rgba(46,230,214,.78);background:rgba(18,34,58,.82)}
   @media (max-width:640px){#hubReturnBtn{height:30px;min-width:66px;padding:0 9px;font-size:12px}}
 </style>
+<style id="singleScreenGameStyle">
+  html,body{width:100%;height:100%;overflow:hidden;}
+  .app{height:100dvh;min-height:0;overflow:hidden;}
+  .game-cabinet{height:calc(100dvh - 16px);min-height:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;}
+  .segmented,.target{display:none!important;}
+  #targetFocus{display:none!important;}
+  .control-deck{grid-template-areas:"metrics" "controls";grid-template-columns:1fr;gap:6px;padding:7px;}
+  .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  @media (max-width:640px){
+    .app{padding:8px;}
+    .game-cabinet{height:calc(100dvh - 16px);gap:6px;}
+    .top-title{min-height:0;padding:6px 10px 6px 52px;gap:2px 8px;}
+    .top-title .eyebrow{display:none;}
+    .top-title h1{font-size:28px;line-height:1;}
+    .top-title .tagline{font-size:11px;line-height:1.2;}
+    .stage{min-height:0;height:100%;}
+    .board-frame{width:min(100%,calc(100dvh - 250px));max-height:100%;aspect-ratio:1.04/1;border-width:5px;}
+    .control-deck{padding:7px;gap:6px;}
+    .metrics{gap:5px;}
+    .metric{min-height:38px;padding:4px;}
+    .metric span{font-size:9px;}
+    .metric strong{font-size:15px;}
+    .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+    button{min-height:31px;font-size:11px;}
+  }
+</style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
