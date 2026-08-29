@@ -74,7 +74,7 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 
 .start-card {
   width: min(100%, 370px);
-  padding: 22px 24px 24px;
+  padding: 22px 12px 24px;
   border: 0;
   border-radius: 0;
   background:
@@ -108,10 +108,10 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 
 .start-brand-logo {
   display: block;
-  width: 270px;
+  width: 330px;
   max-width: 100%;
   height: auto;
-  margin: -5px auto 4px;
+  margin: -8px auto -18px;
   object-fit: contain;
   filter: drop-shadow(-7px 0 14px rgba(226, 13, 49, 0.24)) drop-shadow(7px 0 14px rgba(0, 178, 255, 0.28)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.68));
 }
@@ -158,8 +158,9 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 }
 
 .start-card h1 {
-  display: grid;
-  gap: 6px;
+  position: relative;
+  z-index: 2;
+  display: block;
   margin: 0;
   color: #f8fbff;
   background: none;
@@ -171,21 +172,21 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
   -webkit-text-fill-color: currentColor;
 }
 
-.brand-title-main {
-  font-size: clamp(38px, 10vw, 48px);
+.brand-title-sub {
+  display: block;
+  color: transparent;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f2ed 38%, #b8b8b4 64%, #f7f7f4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-family: "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(23px, 6.6vw, 28px);
   font-weight: 1000;
   font-style: italic;
-  letter-spacing: -0.07em;
-  text-shadow: -3px 0 0 rgba(226, 13, 49, 0.82), 3px 0 0 rgba(0, 178, 255, 0.76), 0 8px 24px rgba(0, 0, 0, 0.9);
-  transform: skewX(-4deg);
-}
-
-.brand-title-sub {
-  color: #d7dde6;
-  font-size: clamp(18px, 5vw, 22px);
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-shadow: 0 2px 0 #313844, 0 0 14px rgba(158, 234, 255, 0.28);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.72);
+  filter: drop-shadow(-3px 0 0 rgba(226, 13, 49, 0.9)) drop-shadow(3px 0 0 rgba(0, 178, 255, 0.84)) drop-shadow(0 7px 4px rgba(0, 0, 0, 0.72));
+  transform: skewX(-7deg) scaleY(1.05);
 }
 
 .start-description {
@@ -205,6 +206,7 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 .primary-button {
   justify-content: center;
   min-height: 54px;
+  margin-top: 24px;
   gap: 14px;
   padding: 0 24px;
   border: 0;
