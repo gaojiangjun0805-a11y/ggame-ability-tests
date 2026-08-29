@@ -232,15 +232,16 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
   position: relative;
   z-index: 1;
   min-height: 100svh;
-  padding: max(12px, env(safe-area-inset-top)) 13px max(20px, env(safe-area-inset-bottom));
+  padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
 }
 
 .compact-dashboard {
   position: relative;
-  gap: 7px;
-  min-height: 116px;
-  margin-bottom: 8px;
-  padding: 24px 9px 8px 11px;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 8px;
+  min-height: 106px;
+  margin-bottom: 7px;
+  padding: 10px 8px 9px 10px;
   border: 0;
   border-radius: 0;
   background:
@@ -264,22 +265,27 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 .compact-dashboard::after { right: 20px; background: linear-gradient(90deg, transparent, var(--arena-cyan)); box-shadow: 0 0 10px rgba(0, 178, 255, 0.6); }
 
 .dashboard-kicker {
-  position: absolute;
-  top: 8px;
-  left: 12px;
-  color: rgba(216, 231, 249, 0.52);
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  display: none;
 }
 
-.compact-dashboard .radar-score-list { gap: 6px 7px; }
-.compact-dashboard .radar-score-label { color: #7e8ba0; font-size: 8px; font-weight: 800; }
-.compact-dashboard .radar-score-value { margin-top: 2px; font-size: 13px; font-style: italic; text-shadow: 0 0 9px color-mix(in srgb, var(--ability-color) 55%, transparent); }
+.compact-dashboard .radar-score-list { gap: 7px 6px; }
+.compact-dashboard .radar-score-label {
+  color: #aebbd0;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.1;
+}
+.compact-dashboard .radar-score-value {
+  margin-top: 2px;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--ability-color) 58%, transparent);
+}
 
-.radar-cluster { grid-template-columns: 84px 48px; gap: 2px; }
-.compact-dashboard .radar-chart-wrap { width: 84px; }
+.radar-cluster { grid-template-columns: 78px 48px; gap: 2px; }
+.compact-dashboard .radar-chart-wrap { width: 78px; }
 .ability-radar { filter: drop-shadow(-4px 0 8px rgba(226, 13, 49, 0.18)) drop-shadow(4px 0 8px rgba(0, 178, 255, 0.2)); }
 .radar-grid polygon,
 .radar-grid line { fill: rgba(20, 35, 57, 0.08); stroke: rgba(150, 190, 228, 0.24); }
@@ -297,18 +303,22 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
   clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
 }
 
-.compact-dashboard .radar-total span { color: #98a7bb; font-size: 7px; }
-.compact-dashboard .radar-total strong { color: #fff; font-size: 14px; font-style: italic; text-shadow: -1px 0 0 var(--arena-red), 1px 0 0 var(--arena-cyan); }
+.compact-dashboard .radar-total span { color: #b3bed0; font-size: 10px; }
+.compact-dashboard .radar-total strong { color: #fff; font-size: 20px; font-style: normal; text-shadow: -1px 0 0 var(--arena-red), 1px 0 0 var(--arena-cyan); }
 
 #project-section { margin-top: 0; }
-.project-lanes { gap: 5px; }
+.project-lanes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px;
+}
 
 .ability-lane {
   position: relative;
-  grid-template-columns: 49px minmax(0, 1fr);
-  gap: 4px;
-  min-height: 66px;
-  padding: 4px;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 5px 5px 6px;
   overflow: hidden;
   border: 0;
   border-radius: 0;
@@ -323,27 +333,43 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
   position: absolute;
   top: 0;
   left: 7px;
-  width: 56px;
-  height: 2px;
+  width: 72px;
+  height: 3px;
   background: var(--ability-color);
   box-shadow: 0 0 9px var(--ability-color);
   content: "";
 }
 
 .ability-lane-title {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 9px;
   border-radius: 0;
   background: linear-gradient(145deg, color-mix(in srgb, var(--ability-color) 18%, transparent), rgba(5, 10, 18, 0.8));
-  font-size: 10px;
-  font-style: italic;
+  color: color-mix(in srgb, var(--ability-color) 86%, white);
+  font-size: 18px;
+  font-weight: 950;
+  font-style: normal;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-align: left;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--ability-color) 48%, transparent);
   clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
 }
 
-.ability-lane-projects { gap: 3px; }
+.ability-lane-projects {
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-top: 4px;
+}
 
 .project-button {
   position: relative;
-  min-height: 28px;
-  padding: 2px 7px 2px 3px;
+  min-height: 40px;
+  gap: 6px;
+  padding: 2px 7px 2px 4px;
   border: 0;
   border-radius: 0;
   background-color: rgba(8, 14, 25, 0.92);
@@ -367,14 +393,20 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 .project-button:active { transform: scale(0.975); }
 
 .project-icon-slot {
-  flex-basis: 27px;
-  width: 27px;
-  height: 27px;
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
   border-radius: 0;
   clip-path: polygon(50% 0, 100% 23%, 88% 86%, 50% 100%, 12% 86%, 0 23%);
 }
 
-.project-name { font-size: 10px; font-weight: 850; }
+.project-name {
+  color: #f4f8ff;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
 
 .toast {
   border: 0;
@@ -396,12 +428,18 @@ button:focus-visible { outline-color: var(--arena-ice); outline-offset: 3px; }
 }
 
 @media (max-width: 374px) {
-  .app-shell { padding-inline: 9px; }
-  .compact-dashboard { padding-inline: 8px; }
-  .radar-cluster { grid-template-columns: 75px 43px; }
-  .compact-dashboard .radar-chart-wrap { width: 75px; }
-  .ability-lane { grid-template-columns: 45px minmax(0, 1fr); }
-  .project-name { font-size: 9px; }
+  .app-shell { padding-inline: 8px; }
+  .compact-dashboard { grid-template-columns: minmax(0, 1fr) 116px; padding-inline: 7px; }
+  .radar-cluster { grid-template-columns: 70px 44px; }
+  .compact-dashboard .radar-chart-wrap { width: 70px; }
+  .compact-dashboard .radar-score-list { gap-inline: 4px; }
+  .compact-dashboard .radar-score-label { font-size: 11px; }
+  .compact-dashboard .radar-score-value { font-size: 17px; }
+  .ability-lane { padding-inline: 4px; }
+  .ability-lane-title { min-height: 34px; padding-inline: 8px; font-size: 18px; }
+  .project-button { gap: 5px; padding-right: 5px; }
+  .project-icon-slot { flex-basis: 32px; width: 32px; height: 32px; }
+  .project-name { font-size: 15px; }
 }
 
 @media (min-width: 431px) {
